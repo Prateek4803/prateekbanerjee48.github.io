@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prateek Banerjee — Process Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F2ED;
+    --surface: #EEEAE3;
+    --ink: #1A1612;
+    --ink-2: #4A4540;
+    --ink-3: #8A837A;
+    --accent: #C84B1A;
+    --accent-light: #F5E8E2;
+    --gold: #9A7B3C;
+    --border: rgba(26,22,18,0.12);
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'Instrument Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(245,242,237,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--ink-3);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 3rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 4rem;
+  }
+  .hero-left { }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em;
+    color: var(--accent); text-transform: uppercase;
+    border: 1px solid rgba(200,75,26,0.3);
+    padding: 5px 12px; border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-tag::before {
+    content: ''; display: block;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; } 50% { opacity:0.3; }
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    line-height: 1.05;
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 16px;
+    color: var(--ink-2);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--ink); color: var(--bg);
+    padding: 12px 24px; border-radius: 2px;
+    text-decoration: none; font-size: 14px; font-weight: 500;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--ink);
+    padding: 12px 24px; border-radius: 2px;
+    text-decoration: none; font-size: 14px; font-weight: 500;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--ink); }
+
+  .hero-right {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    padding: 1.25rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    animation: slideIn 0.6s ease both;
+  }
+  .stat-card:nth-child(1) { animation-delay: 0.1s; }
+  .stat-card:nth-child(2) { animation-delay: 0.2s; }
+  .stat-card:nth-child(3) { animation-delay: 0.3s; }
+  .stat-card:nth-child(4) { animation-delay: 0.4s; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--accent);
+    min-width: 80px;
+  }
+  .stat-label { font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+  .stat-label strong { display: block; font-weight: 600; color: var(--ink); font-size: 14px; margin-bottom: 2px; }
+
+  /* SECTION SHARED */
+  section { padding: 5rem 3rem; max-width: 1200px; margin: 0 auto; }
+  .section-eyebrow {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 3rem;
+    letter-spacing: -0.02em;
+  }
+  .divider {
+    width: 100%; height: 0.5px; background: var(--border);
+    margin: 0 3rem;
+    max-width: calc(1200px - 6rem);
+  }
+
+  /* ABOUT */
+  #about {
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start;
+  }
+  .about-left { position: sticky; top: 7rem; }
+  .about-text { font-size: 16px; color: var(--ink-2); line-height: 1.8; margin-bottom: 1.5rem; }
+  .about-text strong { color: var(--ink); font-weight: 600; }
+  .about-meta { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .meta-row { display: flex; gap: 1rem; font-size: 13px; }
+  .meta-key { color: var(--ink-3); font-family: var(--mono); min-width: 100px; }
+  .meta-val { color: var(--ink-2); }
+  .about-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .badge {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em;
+    padding: 4px 10px; border-radius: 2px;
+    background: var(--accent-light); color: var(--accent);
+    border: 1px solid rgba(200,75,26,0.2);
+  }
+
+  /* EXPERIENCE */
+  #experience { padding-top: 5rem; padding-bottom: 5rem; }
+  .exp-grid { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid; grid-template-columns: 200px 1fr;
+    gap: 2rem; padding: 2rem 0;
+    border-bottom: 0.5px solid var(--border);
+    position: relative;
+  }
+  .exp-item:first-child { border-top: 0.5px solid var(--border); }
+  .exp-meta { }
+  .exp-period {
+    font-family: var(--mono); font-size: 11px; color: var(--ink-3);
+    letter-spacing: 0.06em; margin-bottom: 0.5rem; display: block;
+  }
+  .exp-company {
+    font-size: 13px; color: var(--ink-2); font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+  .exp-location { font-size: 12px; color: var(--ink-3); }
+  .exp-content { }
+  .exp-role {
+    font-family: var(--serif); font-size: 1.25rem;
+    font-weight: 400; margin-bottom: 0.75rem; letter-spacing: -0.01em;
+  }
+  .exp-role-tag {
+    display: inline-block; font-family: var(--mono); font-size: 10px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    background: var(--surface); color: var(--gold);
+    padding: 3px 8px; border-radius: 2px; margin-bottom: 0.75rem;
+    border: 0.5px solid var(--border);
+  }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .exp-bullets li {
+    font-size: 14px; color: var(--ink-2); line-height: 1.6;
+    padding-left: 1rem; position: relative;
+  }
+  .exp-bullets li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--accent); font-size: 12px; top: 1px;
+  }
+  .highlight-num { color: var(--accent); font-weight: 600; }
+
+  /* SKILLS */
+  #skills { padding-top: 5rem; padding-bottom: 5rem; }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .skill-group {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+  }
+  .skill-group-name {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag {
+    font-size: 12px; padding: 3px 9px;
+    background: var(--bg); color: var(--ink-2);
+    border: 0.5px solid var(--border); border-radius: 2px;
+  }
+
+  /* PROJECTS */
+  #projects { padding-top: 5rem; padding-bottom: 5rem; }
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .project-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    position: relative; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .project-card:hover { border-color: rgba(200,75,26,0.4); }
+  .project-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: var(--accent); transform: scaleX(0);
+    transform-origin: left; transition: transform 0.3s;
+  }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-num {
+    font-family: var(--mono); font-size: 11px; color: var(--ink-3);
+    letter-spacing: 0.1em; margin-bottom: 1rem;
+  }
+  .project-name {
+    font-family: var(--serif); font-size: 1.2rem;
+    font-weight: 400; margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+  .project-desc { font-size: 13px; color: var(--ink-2); line-height: 1.6; margin-bottom: 1.25rem; }
+  .project-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .project-tool {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em;
+    padding: 3px 8px; border-radius: 2px;
+    background: var(--bg); color: var(--ink-3);
+    border: 0.5px solid var(--border);
+  }
+  .project-result {
+    margin-top: 1rem; padding-top: 1rem;
+    border-top: 0.5px solid var(--border);
+    font-size: 13px; color: var(--accent); font-weight: 500;
+  }
+
+  /* EDUCATION */
+  #education { padding-top: 5rem; padding-bottom: 5rem; }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .edu-card {
+    background: var(--surface); border: 0.5px solid var(--border);
+    border-radius: 4px; padding: 2rem;
+  }
+  .edu-school { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; margin-bottom: 0.25rem; }
+  .edu-degree { font-size: 13px; color: var(--ink-2); margin-bottom: 0.75rem; line-height: 1.5; }
+  .edu-gpa {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--mono); font-size: 12px;
+    color: var(--accent); margin-bottom: 1rem;
+  }
+  .edu-period { font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-bottom: 1rem; }
+  .edu-highlights { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+  .edu-highlights li { font-size: 12px; color: var(--ink-3); padding-left: 0.75rem; position: relative; }
+  .edu-highlights li::before { content: '·'; position: absolute; left: 0; color: var(--gold); }
+
+  /* PUBLICATION */
+  #publication { padding-top: 3rem; padding-bottom: 5rem; }
+  .pub-card {
+    background: var(--surface); border: 0.5px solid var(--border);
+    border-radius: 4px; padding: 2rem; display: grid;
+    grid-template-columns: auto 1fr; gap: 2rem; align-items: start;
+  }
+  .pub-icon {
+    width: 48px; height: 48px; border-radius: 4px;
+    background: var(--accent-light); border: 1px solid rgba(200,75,26,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .pub-journal { font-family: var(--mono); font-size: 11px; color: var(--gold); letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+  .pub-title { font-family: var(--serif); font-size: 1.15rem; font-weight: 400; line-height: 1.3; margin-bottom: 0.5rem; }
+  .pub-authors { font-size: 12px; color: var(--ink-3); }
+
+  /* CERTIFICATIONS */
+  .certs-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  .cert-pill {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--ink-2);
+    background: var(--surface); border: 0.5px solid var(--border);
+    border-radius: 2px; padding: 6px 12px;
+  }
+  .cert-pill::before {
+    content: '✓'; color: var(--gold); font-size: 11px; font-weight: 700;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--ink); color: var(--bg);
+    margin: 0; padding: 5rem 3rem; max-width: none;
+  }
+  #contact .inner { max-width: 1200px; margin: 0 auto; }
+  #contact .section-eyebrow { color: rgba(245,232,226,0.5); }
+  #contact .section-title { color: var(--bg); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-desc { font-size: 16px; color: rgba(245,242,237,0.65); line-height: 1.7; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: rgba(255,255,255,0.05);
+    border: 0.5px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--bg);
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .contact-link:hover { background: rgba(200,75,26,0.15); border-color: rgba(200,75,26,0.4); }
+  .contact-link-icon {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.08); border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .contact-link-label { font-size: 11px; color: rgba(245,242,237,0.4); font-family: var(--mono); letter-spacing: 0.06em; margin-bottom: 2px; }
+  .contact-link-value { font-size: 14px; font-weight: 500; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); color: rgba(245,242,237,0.35);
+    text-align: center; padding: 1.5rem; font-family: var(--mono);
+    font-size: 11px; letter-spacing: 0.06em;
+    border-top: 0.5px solid rgba(255,255,255,0.08);
+  }
+
+  /* SCROLL ANIMATIONS */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 800px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; gap: 2rem; }
+    section { padding: 3rem 1.5rem; }
+    #about { grid-template-columns: 1fr; }
+    .about-left { position: static; }
+    .skills-grid, .projects-grid, .edu-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+    #contact { padding: 3rem 1.5rem; }
+    .pub-card { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">PB.portfolio</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:1200px;margin:0 auto;">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Available Dec 2026 · STEM OPT</div>
+      <h1>Prateek<br><em>Banerjee</em></h1>
+      <p class="hero-desc">Process &amp; Chemical Engineer translating data into results — from pilot-scale trials to semiconductor cleanrooms. MS Candidate at Georgia Tech, GPA 3.76.</p>
+      <div class="hero-ctas">
+        <a href="#experience" class="btn-primary">View Experience →</a>
+        <a href="#contact" class="btn-secondary">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stat-card">
+        <span class="stat-num">3.76</span>
+        <div class="stat-label"><strong>GPA at Georgia Tech</strong>MS Chemical &amp; Biomolecular Engineering</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">$170K</span>
+        <div class="stat-label"><strong>Combined savings delivered</strong>Across process improvement projects</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">50%</span>
+        <div class="stat-label"><strong>Variability reduction</strong>DOE &amp; SPC on pharma manufacturing line</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">1×</span>
+        <div class="stat-label"><strong>Peer-reviewed publication</strong>Structural Chemistry, 2024</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about" class="fade-up">
+  <div class="about-left">
+    <p class="section-eyebrow">// About</p>
+    <h2 class="section-title">Engineer who<br><em>closes the loop</em></h2>
+    <div class="about-meta">
+      <div class="meta-row"><span class="meta-key">Location</span><span class="meta-val">Atlanta, GA</span></div>
+      <div class="meta-row"><span class="meta-key">Status</span><span class="meta-val">MS Candidate, Dec 2026</span></div>
+      <div class="meta-row"><span class="meta-key">Work Auth</span><span class="meta-val">F-1 STEM OPT, 3 yrs</span></div>
+      <div class="meta-row"><span class="meta-key">Email</span><span class="meta-val">prateekbanerjee4@gmail.com</span></div>
+    </div>
+  </div>
+  <div>
+    <p class="about-text">I'm a process and chemical engineer who combines <strong>hands-on lab and cleanroom execution</strong> with rigorous statistical analysis to drive measurable outcomes. Currently pursuing my MS at Georgia Tech while interning at IISc Bangalore on pilot-scale membrane separation research.</p>
+    <p class="about-text">My engineering philosophy: <strong>challenge the status quo through data</strong>, not intuition. Whether designing DOE experiments at 500 L/hr scale, debugging PECVD film deposition excursions, or automating parametric analyses with Python, I close the loop between hypothesis and validated result.</p>
+    <p class="about-text">Previous experience spans <strong>cGMP pharmaceutical manufacturing</strong> at Lupin, computational materials research at CSIR-NCL, and a peer-reviewed publication on ionic liquid/CNT interfacial dynamics.</p>
+    <div class="about-badges">
+      <span class="badge">Lean Six Sigma Master</span>
+      <span class="badge">DOE &amp; SPC</span>
+      <span class="badge">PECVD &amp; Wet Etch</span>
+      <span class="badge">Python</span>
+      <span class="badge">Aspen HYSYS</span>
+      <span class="badge">cGMP</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="fade-up">
+  <p class="section-eyebrow">// Experience</p>
+  <h2 class="section-title">Where I've<br><em>worked</em></h2>
+  <div class="exp-grid">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-period">Jul 2025 — Present</span>
+        <div class="exp-company">Indian Institute of Science</div>
+        <div class="exp-location">Bangalore, India</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role-tag">Current</div>
+        <h3 class="exp-role">Process Development &amp; Engineering Intern</h3>
+        <ul class="exp-bullets">
+          <li>Planned and executed DOE-based learning trials at pilot scale (<span class="highlight-num">500 L/hr</span>) through industrial deployment — validated models achieving <span class="highlight-num">R² = 0.94</span>, projecting <span class="highlight-num">$120K annual savings</span> at 10,000 L/day.</li>
+          <li>Reduced cycle time <span class="highlight-num">15%</span> by independently identifying performance gaps and implementing process improvements with validated operating windows for scale-up.</li>
+          <li>Gathered and analyzed trial data via Python and Excel; authored technical reports communicating findings and go/no-go deployment decisions to engineering leadership.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-period">2025 — Present</span>
+        <div class="exp-company">GT Institute for Electronics &amp; Nanotechnology</div>
+        <div class="exp-location">Atlanta, GA</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role-tag">Current</div>
+        <h3 class="exp-role">Fab Process Engineering — Thin Film &amp; Metrology</h3>
+        <ul class="exp-bullets">
+          <li>Operated PECVD thin film deposition systems at GT IEN cleanroom; diagnosed non-uniform deposition (root cause: gas flow imbalance), adjusted parameters, and validated uniformity improvement via profilometry.</li>
+          <li>Performed thin film characterization using profilometry and optical metrology; built reusable process knowledge base supporting tool qualification and health monitoring.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-period">Aug 2023 — Sep 2023</span>
+        <div class="exp-company">Lupin Pharmaceuticals Ltd.</div>
+        <div class="exp-location">Bhopal, India</div>
+      </div>
+      <div class="exp-content">
+        <h3 class="exp-role">Process Development &amp; Manufacturing Engineering Intern</h3>
+        <ul class="exp-bullets">
+          <li>Applied DOE, SPC, and statistical analysis on a 2,000 m³/day batch line — reduced variability <span class="highlight-num">50%</span>, delivered <span class="highlight-num">$50K annual savings</span>.</li>
+          <li>Supported automation delivery for <span class="highlight-num">500 kg/batch</span> system transitioning to PLC control; increased throughput <span class="highlight-num">35%</span> under cGMP compliance.</li>
+          <li>Authored <span class="highlight-num">12 SOPs</span> and <span class="highlight-num">8 P&amp;IDs</span>; conducted GRR measurement studies — reduced operator qualification time <span class="highlight-num">40%</span>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-period">Oct 2023 — Dec 2023</span>
+        <div class="exp-company">CSIR – National Chemical Laboratory</div>
+        <div class="exp-location">Pune, India</div>
+      </div>
+      <div class="exp-content">
+        <h3 class="exp-role">Data Analysis &amp; Process Intern</h3>
+        <ul class="exp-bullets">
+          <li>Analyzed <span class="highlight-num">2,400+ samples</span> using statistical methods; improved measurement accuracy <span class="highlight-num">20%</span> through systematic bias identification.</li>
+          <li>Synthesized findings into structured recommendations for cross-functional research and engineering teams.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills" class="fade-up">
+  <p class="section-eyebrow">// Skills</p>
+  <h2 class="section-title">Technical<br><em>toolkit</em></h2>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-name">Process Development</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Trial Planning &amp; Execution</span>
+        <span class="skill-tag">DOE</span>
+        <span class="skill-tag">SPC / Cp / Cpk</span>
+        <span class="skill-tag">Scale-Up</span>
+        <span class="skill-tag">Root Cause Analysis</span>
+        <span class="skill-tag">Lean Six Sigma</span>
+        <span class="skill-tag">HAZOP / FMEA</span>
+        <span class="skill-tag">cGMP</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Semiconductor Fab</div>
+      <div class="skill-tags">
+        <span class="skill-tag">PECVD</span>
+        <span class="skill-tag">Wet Etch</span>
+        <span class="skill-tag">Profilometry</span>
+        <span class="skill-tag">Optical Metrology</span>
+        <span class="skill-tag">SEM Observation</span>
+        <span class="skill-tag">Cleanroom (GT IEN)</span>
+        <span class="skill-tag">Thin Film Characterization</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Data &amp; Computation</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">MATLAB</span>
+        <span class="skill-tag">JMP</span>
+        <span class="skill-tag">Minitab</span>
+        <span class="skill-tag">Advanced Excel</span>
+        <span class="skill-tag">GROMACS</span>
+        <span class="skill-tag">Statistical Modeling</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Simulation &amp; Design</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Aspen HYSYS</span>
+        <span class="skill-tag">DWSIM</span>
+        <span class="skill-tag">AutoCAD</span>
+        <span class="skill-tag">SolidWorks</span>
+        <span class="skill-tag">P&amp;ID / PFD</span>
+        <span class="skill-tag">Material &amp; Energy Balances</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Manufacturing &amp; Automation</div>
+      <div class="skill-tags">
+        <span class="skill-tag">PLC Automation Support</span>
+        <span class="skill-tag">Equipment Bring-Up</span>
+        <span class="skill-tag">Process Commissioning</span>
+        <span class="skill-tag">Technology Transfer</span>
+        <span class="skill-tag">CAPEX/OPEX Modeling</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Documentation</div>
+      <div class="skill-tags">
+        <span class="skill-tag">SOP Authoring (12 SOPs)</span>
+        <span class="skill-tag">Technical Reports</span>
+        <span class="skill-tag">Validation Protocols</span>
+        <span class="skill-tag">KPI Dashboards</span>
+        <span class="skill-tag">Process Safety</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects" class="fade-up">
+  <p class="section-eyebrow">// Projects</p>
+  <h2 class="section-title">Selected<br><em>work</em></h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-num">01 / Research</div>
+      <h3 class="project-name">AI-Assisted Carbon Capture Process Simulation</h3>
+      <p class="project-desc">500 MW NGCC + CO₂ capture system modeled in Aspen HYSYS. Used Python/LLM-assisted automation to run large-scale parametric sensitivity analyses across 20+ combinations — identified lean-loading setpoints reducing reboiler energy duty 12% at 99.5% capture efficiency.</p>
+      <div class="project-tools">
+        <span class="project-tool">Aspen HYSYS</span>
+        <span class="project-tool">Python</span>
+        <span class="project-tool">AutoCAD</span>
+        <span class="project-tool">LLM Automation</span>
+      </div>
+      <div class="project-result">↗ $85/ton operational cost · 99.5% capture efficiency</div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">02 / Research</div>
+      <h3 class="project-name">Molecular Dynamics — Ionic Liquid/CNT Interfaces</h3>
+      <p class="project-desc">Characterized interfacial interactions between ionic liquids and carbon nanotube surfaces at nanoscale via MD simulation. Validated computational models within 15% of experimental data. Published in peer-reviewed journal.</p>
+      <div class="project-tools">
+        <span class="project-tool">GROMACS</span>
+        <span class="project-tool">Python</span>
+        <span class="project-tool">VMD</span>
+      </div>
+      <div class="project-result">↗ Published: Structural Chemistry 35(6), 1743–1753 (2024)</div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">03 / Engineering</div>
+      <h3 class="project-name">Industrial Process Development &amp; Scale-Up Study</h3>
+      <p class="project-desc">Parametric DOE-based process development for 450 ton/day industrial system. Confirmed 99.5% process efficiency and 98% product purity. Identified heat integration as primary loss reduction opportunity. Full PFD/P&ID and facility layout in AutoCAD.</p>
+      <div class="project-tools">
+        <span class="project-tool">Aspen HYSYS</span>
+        <span class="project-tool">Python</span>
+        <span class="project-tool">Excel</span>
+        <span class="project-tool">AutoCAD</span>
+        <span class="project-tool">DOE</span>
+      </div>
+      <div class="project-result">↗ 12% energy duty reduction · $85/ton projected cost</div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">04 / Fab</div>
+      <h3 class="project-name">Thin Film Process Study — GT IEN Cleanroom</h3>
+      <p class="project-desc">Hands-on PECVD deposition and wet etch process engineering at Georgia Tech's IEN facility. Diagnosed and resolved process excursions (gas flow asymmetry causing non-uniform deposition), characterized film properties via profilometry and SEM observation.</p>
+      <div class="project-tools">
+        <span class="project-tool">PECVD</span>
+        <span class="project-tool">Wet Etch</span>
+        <span class="project-tool">Profilometry</span>
+        <span class="project-tool">SEM</span>
+        <span class="project-tool">Python</span>
+      </div>
+      <div class="project-result">↗ End-to-end excursion identification &amp; resolution</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education" class="fade-up">
+  <p class="section-eyebrow">// Education</p>
+  <h2 class="section-title">Academic<br><em>background</em></h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <h3 class="edu-school">Georgia Institute of Technology</h3>
+      <p class="edu-period">Aug 2025 — Dec 2026 · Atlanta, GA</p>
+      <p class="edu-degree">Master of Science in Chemical and Biomolecular Engineering</p>
+      <div class="edu-gpa">GPA: 3.76 / 4.0</div>
+      <ul class="edu-highlights">
+        <li>Process Safety &amp; Risk Analysis</li>
+        <li>Statistical Methods, Process Design, Mass Transfer</li>
+        <li>Semiconductor Devices &amp; Thin Film Processes</li>
+        <li>GT IEN Cleanroom Access — PECVD, wet etch, profilometry</li>
+        <li>Lean Six Sigma Master · Process Safety (UC Davis)</li>
+        <li>Plant Design &amp; Economics (UC Davis) · Project Management</li>
+      </ul>
+    </div>
+    <div class="edu-card">
+      <h3 class="edu-school">Vellore Institute of Technology</h3>
+      <p class="edu-period">Sep 2021 — Jul 2025 · Vellore, India</p>
+      <p class="edu-degree">Bachelor of Technology in Chemical Engineering</p>
+      <div class="edu-gpa">GPA: 9.32 / 10.0</div>
+      <ul class="edu-highlights">
+        <li>Top 10 students · 4× Merit Scholarship</li>
+        <li>Machine Learning &amp; AI Applications</li>
+        <li>Data Science, Materials Science</li>
+        <li>Semiconductor Materials &amp; Processing</li>
+        <li>Surface Chemistry, Transport Phenomena</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Publication -->
+  <div style="margin-top: 2rem;">
+    <p class="section-eyebrow" style="margin-bottom: 1rem;">// Publication</p>
+    <div class="pub-card">
+      <div class="pub-icon">📄</div>
+      <div>
+        <div class="pub-journal">Structural Chemistry · Vol. 35(6) · 2024</div>
+        <h4 class="pub-title">Molecular Dynamics Studies of Interfacial Interactions between Ionic Liquids and Carbon Nanotubes</h4>
+        <p class="pub-authors">Biswas, R., Banerjee, P., et al. — pp. 1743–1753</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certifications -->
+  <div style="margin-top: 2rem;">
+    <p class="section-eyebrow" style="margin-bottom: 0;">// Certifications</p>
+    <div class="certs-row">
+      <span class="cert-pill">Lean Six Sigma Master</span>
+      <span class="cert-pill">Process Safety &amp; Risk Analysis (UC Davis)</span>
+      <span class="cert-pill">Plant Design &amp; Economics (UC Davis)</span>
+      <span class="cert-pill">Project Management</span>
+      <span class="cert-pill">Entrepreneurship — Top 1% (NPTEL)</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="max-width:none;padding:0;">
+  <div id="contact">
+    <div class="inner">
+      <p class="section-eyebrow">// Contact</p>
+      <h2 class="section-title">Let's work<br><em>together</em></h2>
+      <div class="contact-grid">
+        <div>
+          <p class="contact-desc">I'm actively seeking full-time roles in process engineering, semiconductor manufacturing, and chemical/data engineering. Available December 2026, authorized to work in the US for up to 3 years via F-1 STEM OPT — no sponsorship required. Open to domestic and international travel.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:prateekbanerjee4@gmail.com" class="contact-link">
+            <div class="contact-link-icon">✉</div>
+            <div>
+              <div class="contact-link-label">Email</div>
+              <div class="contact-link-value">prateekbanerjee4@gmail.com</div>
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/prateekbanerjee48" class="contact-link" target="_blank">
+            <div class="contact-link-icon">in</div>
+            <div>
+              <div class="contact-link-label">LinkedIn</div>
+              <div class="contact-link-value">linkedin.com/in/prateekbanerjee48</div>
+            </div>
+          </a>
+          <a href="tel:4048202508" class="contact-link">
+            <div class="contact-link-icon">☎</div>
+            <div>
+              <div class="contact-link-label">Phone</div>
+              <div class="contact-link-value">(404) 820-2508</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Prateek Banerjee · Built with care · Atlanta, GA
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
